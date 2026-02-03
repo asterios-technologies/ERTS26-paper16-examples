@@ -1,0 +1,110 @@
+#include <asterios.h>
+#include <math.h>
+#include <project.psyh>
+
+
+///////////////////////////////////////////////////////////////
+// C Placeholder Implementations
+///////////////////////////////////////////////////////////////
+
+void NavPilotImplementation(int filterValue, int* control_update, int* data_update) {
+    *control_update = (filterValue + 2) % 50;
+    *data_update    = (filterValue + 10) % 200;
+}
+
+void NavControlImplementation(int filterValue, int* control_update, int* data_update) {
+    *control_update = (filterValue + 3) % 10;
+    *data_update    = (filterValue + 20) % 500;
+}
+
+///////////////////////////////////////////////////////////////
+// SINGLE CONTROLLER AGENT (25 ms)
+///////////////////////////////////////////////////////////////
+
+int control_update = 0, data_update = 0, filterVal = 0;
+
+agent Controller(uses realtime, starttime 1 with clk_slow) {
+
+    display {
+    
+      temporal_control_update:all;
+      temporal_data_update:all;
+      temporal_flagControl:all;
+    } 
+    
+    consult {
+    
+      1 $ temporal_filter;
+      1 $ temporal_flagControl;
+      1 $ temporal_data_update;
+      1 $ temporal_control_update;
+    }
+    
+    global{
+        bool flag     = false;   // 0 = ControlOff, 1 = ControlOn
+
+    }
+    ///////////////////////////////////////////////////////////
+    // INITIAL BODY
+    ///////////////////////////////////////////////////////////
+
+    body start {
+        temporal_flagControl = true;          
+        next ControlOff;// Start in ControlOff
+
+    }
+
+
+    ///////////////////////////////////////////////////////////
+    // -------------------- ControlOff -----------------------
+    ///////////////////////////////////////////////////////////
+
+    body ControlOff {
+      
+        printf("Mode control OFF flag=%d \n", flag);
+        filterVal = $[0]temporal_filter;
+        flag      = $[0]temporal_flagControl;
+        
+        // Mode switch ?
+        if (flag) {
+            temporal_flagControl = false;
+            printf("switch IN control OFF -> ON flag=%d \n", flag);
+            next ControlOn;
+        }
+        
+        NavPilotImplementation(filterVal, &control_update, &data_update);
+
+        temporal_control_update = control_update;
+        temporal_data_update    = data_update;
+                printf("EXEC control OFF flag=%d \n", flag);
+
+        
+        @adv1 advance 1 with clk_slow;
+
+    }
+
+    ///////////////////////////////////////////////////////////
+    // -------------------- ControlOn ------------------------
+    ///////////////////////////////////////////////////////////
+
+    body ControlOn {
+
+        printf("Mode control ON \n");
+        filterVal = $[0]temporal_filter;
+        flag      = $[0]temporal_flagControl;
+        
+        // Mode switch ?
+        if (!flag) {
+            temporal_flagControl = true;
+            next ControlOff;
+        }
+        
+        NavControlImplementation(filterVal, &control_update, &data_update);
+
+        temporal_control_update = control_update;
+        temporal_data_update    = data_update;
+        
+        @adv2 advance 1 with clk_slow;
+
+    }
+}

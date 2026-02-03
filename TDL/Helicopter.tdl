@@ -1,0 +1,70 @@
+Program Helicopter {
+
+  // ==========================================================
+  // Controller MODULE 
+  // ==========================================================
+  Module Controller
+   {
+
+	  // ----------------------------------------------------------
+	  // Constants (used for ports initialisations)
+	  // ----------------------------------------------------------
+	  public const
+		  int filterC = filterCInit;  int controlC = controlCInit;    
+		  int dataC = controlCInit;    bool flagControl = false;     // ControlOff <=> ControlOn
+
+	  // ----------------------------------------------------------
+	  // Tasks declaration
+	  // ----------------------------------------------------------
+
+	  public task ADFilter {
+		input  int f := filterC;
+		output int newFilter := filterC;
+		uses ADFilterImpl(f, newFilter);
+	  }
+	  
+	  public task NavPilot {
+		input  int f := filterC;
+		output int newControl := controlC;
+		output int newData    := dataC;
+		uses NavPilotImpl(f, newControl, newData);
+	  }
+
+	  public task NavControl {
+		input  int f := filterC;
+		output int newControl := controlC;
+		output int newData    := dataC;
+		uses NavControlImpl(f, newControl, newData);
+	  }
+	  
+	  // -------- Mode: ControlOff (25 ms) --------
+	  start mode ControlOff [period =25ms] {
+
+		  task [freq =5] ADFilter(filterC) [1]
+			  // Write back to internal communication variable
+			  filterC := ADFilter.newFilter;
+		  
+		  task [freq =1] NavPilot(filterC) [1]
+			  controlC := NavPilot.newControl;
+			  dataC    := NavPilot.newData;
+
+		  // Mode switch at end of 25ms period
+		  mode [freq =1] if flagControl then ControlOn();
+	  }  
+
+	  // -------- Mode: ControlOn (25 ms) --------
+	  mode ControlOn [period =25ms] {
+		// ADFilter invoked 5 times => period = 5ms
+		// Write back to internal communication variable
+		  task [freq =5] ADFilter(ADFilter.newFilter) 
+
+		// ADFilter invoked 1 time => period = 25ms
+		  task [freq =1] NavControl
+		  {
+			  controlC := NavControl.newControl;
+			  dataC    := NavControl.newData;
+		  }
+		  mode [freq =1] if flagControl then ControlOff();
+	  }
+	}
+}

@@ -1,0 +1,55 @@
+// ERTS 2026 - ISSOLAH Sid Ahmed
+// Proprietary code of Asterios Technologies
+// Simple multi-rate helicopter controller example (5 ms filter, 25 ms control)
+output
+	int_port  filter      := int_zero;
+	int_port  control     := int_zero;
+	int_port  data        := int_zero;
+	bool_port flagControl := bool_false;
+
+// Fast task: filtering (runs at 5 ms)
+task ADFilter() output (filter) state () {
+  schedule ADFilterImplementation(filter)
+}
+
+// Slow task in manual-like mode
+task NavPilot() output (control, data) state () {
+  schedule NavPilotImplementation(control, data)
+}
+
+// Slow task in autonomous mode
+task NavControl() output (control, data) state () {
+  schedule NavControlImplementation(control, data)
+}
+
+// Drivers are used to trigger deterministic exits
+driver goOn(flagControl) output () {
+  if isControlOn(flagControl) then dummy()
+}
+
+driver goOff(flagControl) output () {
+  if isControlOff(flagControl) then dummy()
+}
+
+start ControlOff {
+
+  // ControlOff: slow period is 25 ms
+  mode ControlOff() period 25 {
+    // Evaluate exit at end of each slow tick
+    exitfreq 1 do ControlOn(goOn);
+
+    // Run filter 5 times inside 25 ms => 5 ms
+    taskfreq 5 do ADFilter();
+
+    // Run slow control once per 25 ms
+    taskfreq 1 do NavPilot();
+  }
+
+  // ControlOn: slow period is 25 ms
+  mode ControlOn() period 25 {
+    exitfreq 1 do ControlOff(goOff);
+
+    taskfreq 5 do ADFilter();
+    taskfreq 1 do NavControl();
+  }
+}

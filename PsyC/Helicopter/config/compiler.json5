@@ -1,0 +1,12 @@
+{
+  compiler:
+  {
+    cflags : [
+       "-Iinclude",
+       "-DKSIM__"
+    ],
+    psy_pp_flags: [
+      "-Iinclude",
+    ]
+  }
+}

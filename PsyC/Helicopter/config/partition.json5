@@ -1,0 +1,46 @@
+{
+  partition: {
+    agents: {
+      ADFilter: {
+        core: 0,
+        time_budgets:
+        {
+         "ADFilter@start/adv1": {
+            unit: "us",
+            value: 50,
+          },
+          "ADFilter@adv1/adv1": {
+            unit: "us",
+            value: 50,
+          },
+        }
+      },
+      Controller: {
+        core: 1,
+        time_budgets:
+        {
+          "Controller@start/adv1": {
+            unit: "us",
+            value: 50,
+          },
+          "Controller@adv1/adv2": {
+            unit: "us",
+            value: 50,
+          },
+          "Controller@adv2/adv1": {
+            unit: "us",
+            value: 50,
+          },
+          "Controller@adv1/adv1": {
+            unit: "us",
+            value: 50,
+          },
+          "Controller@adv2/adv2": {
+            unit: "us",
+            value: 50,
+          },
+        },
+      },
+    },
+  },
+}

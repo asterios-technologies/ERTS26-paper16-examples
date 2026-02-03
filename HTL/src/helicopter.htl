@@ -1,0 +1,68 @@
+  // ERTS 2026 - ISSOLAH Sid Ahmed
+  // Proprietary code of Asterios Technologies
+  // Multi-rate example: 5 ms filter, 25 ms controller, 2 modes
+
+program Helicopter {
+
+  communicator
+    c_int    filterC      period 5  init c_zero;   // fast output
+    c_int    controlC     period 25 init c_zero;   // slow output
+    c_int    dataC        period 25 init c_zero;   // slow output
+    c_int    flagControl  period 25 init c_zero;   // 0=ControlOff, 1=ControlOn
+
+  // ------------------------------------------------------------
+  // Slow module (25 ms): two modes
+  // ------------------------------------------------------------
+  module Mslow start ControlOff {
+
+    // Manual-like controller
+    task t_NavPilot
+      input (c_int filterC)
+      state ()
+      output(c_int controlC, c_int dataC)
+      function f_NavPilot;
+
+    // Autonomous controller
+    task t_NavControl
+      input (c_int filterC)
+      state ()
+      output(c_int controlC, c_int dataC)
+      function f_NavControl;
+
+    mode ControlOff period 25 {
+      invoke t_NavPilot
+        input  ((filterC,0))
+        output ((controlC,1), (dataC,1));
+
+      // Switch when flagControl says ON (implement in C)
+      switch(isControlOn(flagControl)) ControlOn;
+    }
+
+    mode ControlOn period 25 {
+      invoke t_NavControl
+        input  ((filterC,0))
+        output ((controlC,1), (dataC,1));
+
+      // Switch when flagControl says OFF (implement in C)
+      switch(isControlOff(flagControl)) ControlOff;
+    }
+  }
+
+  // ------------------------------------------------------------
+  // Fast module (5 ms): filtering
+  // ------------------------------------------------------------
+  module Mfast start Always {
+
+    task t_ADFilter
+      input ()
+      state ()
+      output(c_int filterC)
+      function f_ADFilter;
+
+    mode Always period 5 {
+      invoke t_ADFilter
+        input  ()
+        output ((filterC,1));
+    }
+  }
+}

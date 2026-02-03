@@ -1,0 +1,33 @@
+#include <asterios.h>
+#include <math.h>
+#include <project.psyh>
+
+///////////////////////////////////////////////////////////////
+// C Placeholder Implementations
+///////////////////////////////////////////////////////////////
+
+static int f = 1;
+
+int ADFilterImplementation() {
+  
+    f++;
+    return f % 1000;
+}
+
+///////////////////////////////////////////////////////////////
+// FAST AGENT (5 ms) – ADFilter
+///////////////////////////////////////////////////////////////
+
+agent ADFilter(uses realtime, starttime 1 with clk_fast) {
+
+    
+    display temporal_filter: all;
+    consult 1 $ temporal_filter;
+
+    body start {
+        temporal_filter = ADFilterImplementation();
+        @adv1 advance 1 with clk_fast;
+    }
+}
+
+

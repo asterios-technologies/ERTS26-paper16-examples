@@ -1,0 +1,47 @@
+{
+  psyko_options:
+  {
+    product: "ksim"
+  },
+  global_compiler_configuration_files:
+  [
+    "config/compiler.json5"
+  ],
+  partitions:
+  [
+    {
+       name: "default",
+       configuration_files:
+       [
+           "config/partition.json5"
+       ],
+       applications:
+       [
+         {
+           agents:
+           [
+               {
+                   input_psyc: "displayer.psy",
+               },
+               {
+                   input_psyc: "consultant.psy",
+               }
+           ],
+           global_c_sources: [
+              {
+                input_source: "display.c",
+              }
+           ]
+         }
+       ],
+     },
+  ],
+  seal:
+  {
+    engine_data:
+    {
+      output_binary: "build_dir/app.exe"
+    }
+  }
+
+}

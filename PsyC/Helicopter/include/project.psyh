@@ -1,0 +1,17 @@
+#ifndef PSY_EXAMPLE_PROJECT_PSYH__
+#define PSY_EXAMPLE_PROJECT_PSYH__
+
+#include <asterios.h>
+#include <stdbool.h>
+
+/* clock definition */
+clock clk_fast  = 5  * ast_realtime_ms;     // 5 ms period  (ADFilter)
+clock clk_slow  = 25 * ast_realtime_ms;     // 25 ms period (Control tasks)
+
+/* temporal variable declaration */
+temporal int  temporal_control_update    with clk_slow;
+temporal int  temporal_data_update       with clk_slow;
+temporal bool temporal_flagControl       with clk_slow;
+temporal int  temporal_filter with clk_fast;
+
+#endif

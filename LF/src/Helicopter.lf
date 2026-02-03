@@ -1,0 +1,80 @@
+target C {
+  cmake-include: ["src/add_sources.cmake"],
+  tracing: true
+}
+
+preamble {=
+#include <stdio.h>
+#include <stdbool.h>
+
+// ERTS 2026 - ISSOLAH Sid Ahmed
+// Proprietary code of Asterios Technologies
+
+int  ADFilterImplementation(void);
+void NavPilotImplementation(int filter, int *control, int *data);
+void NavControlImplementation(int filter, int *control, int *data);
+
+bool isControlOn(bool flagControl);
+bool isControlOff(bool flagControl);
+=}
+
+// Core reactor: fast filter at 5 ms, slow controller at 25 ms, 2 modes
+reactor HelicopterCore {
+  output filteredOut:int;
+  output controlOut:int;
+  output dataOut:int;
+
+  // Internal memory (simple shared states)
+  state lastFiltered:int = 0;
+  state controlC:int = 0;
+  state dataC:int = 0;
+
+  // Mode flag (in a real setup this could come from another input/reactor)
+  state flagControlC:bool = false;
+
+  timer fastTimer(0, 5 ms);
+  timer slowTimer(0, 25 ms);
+
+  // Fast step: compute filter and store last value (ZOH behavior for slow task)
+  reaction FastFilter(fastTimer) -> filteredOut {=
+    int f = ADFilterImplementation();
+    self->lastFiltered = f;
+    lf_set(filteredOut, f);
+  =}
+
+  // Start in ControlOff
+  initial mode ControlOff {
+    reaction SlowOff(slowTimer) -> controlOut, dataOut, ControlOn {=
+      int f = self->lastFiltered;
+
+      NavPilotImplementation(f, &self->controlC, &self->dataC);
+
+      lf_set(controlOut, self->controlC);
+      lf_set(dataOut, self->dataC);
+
+      // Deterministic switch based on flag (no time-based demo toggle here)
+      if (isControlOn(self->flagControlC)) {
+        lf_set_mode(ControlOn);
+      }
+    =}
+  }
+
+  mode ControlOn {
+    reaction SlowOn(slowTimer) -> controlOut, dataOut, ControlOff {=
+      int f = self->lastFiltered;
+
+      NavControlImplementation(f, &self->controlC, &self->dataC);
+
+      lf_set(controlOut, self->controlC);
+      lf_set(dataOut, self->dataC);
+
+      if (isControlOff(self->flagControlC)) {
+        lf_set_mode(ControlOff);
+      }
+    =}
+  }
+}
+
+main reactor Helicopter {
+  core = new HelicopterCore();
+}

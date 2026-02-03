@@ -1,0 +1,74 @@
+Event, Reactor, Source, Destination, Elapsed Logical Time, Microstep, Elapsed Physical Time, Trigger, Extra Delay
+Reaction starts, Helicopter, 0, 0, 0, 0, 2459000, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 0, 0, 0, 2627000, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 0, 0, 2628000, NO TRIGGER, 0
+Worker wait ends, NO REACTOR, 0, -1, 0, 0, 2628400, NO TRIGGER, 0
+Reaction starts, Helicopter, 0, 1, 0, 0, 2628700, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 1, 0, 0, 2628800, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 0, 0, 2629000, NO TRIGGER, 0
+Worker wait ends, NO REACTOR, 0, -1, 0, 0, 2629200, NO TRIGGER, 0
+Reaction starts, Helicopter, 0, 2, 0, 0, 2629300, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 2, 0, 0, 3087000, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 0, 0, 3088400, NO TRIGGER, 0
+Scheduler advancing time starts, NO REACTOR, -1, -1, 0, 0, 3088800, NO TRIGGER, 0
+Schedule called, Helicopter, 0, 0, 5000000, 0, 14208000, Helicopter.fastTimer, 5000000
+Scheduler advancing time ends, NO REACTOR, -1, -1, 5000000, 0, 14209500, NO TRIGGER, 0
+Worker wait ends, NO REACTOR, 0, -1, 5000000, 0, 14210400, NO TRIGGER, 0
+Reaction starts, Helicopter, 0, 1, 5000000, 0, 14211200, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 1, 5000000, 0, 14211700, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 5000000, 0, 14212300, NO TRIGGER, 0
+Scheduler advancing time starts, NO REACTOR, -1, -1, 5000000, 0, 14213100, NO TRIGGER, 0
+Schedule called, Helicopter, 0, 0, 10000000, 0, 14215600, Helicopter.fastTimer, 5000000
+Scheduler advancing time ends, NO REACTOR, -1, -1, 10000000, 0, 14215800, NO TRIGGER, 0
+Worker wait ends, NO REACTOR, 0, -1, 10000000, 0, 14216000, NO TRIGGER, 0
+Reaction starts, Helicopter, 0, 1, 10000000, 0, 14216200, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 1, 10000000, 0, 14216300, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 10000000, 0, 14216500, NO TRIGGER, 0
+Scheduler advancing time starts, NO REACTOR, -1, -1, 10000000, 0, 14216700, NO TRIGGER, 0
+Schedule called, Helicopter, 0, 0, 15000000, 0, 30191800, Helicopter.fastTimer, 5000000
+Scheduler advancing time ends, NO REACTOR, -1, -1, 15000000, 0, 30194000, NO TRIGGER, 0
+Worker wait ends, NO REACTOR, 0, -1, 15000000, 0, 30194900, NO TRIGGER, 0
+Reaction starts, Helicopter, 0, 1, 15000000, 0, 30196200, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 1, 15000000, 0, 30196500, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 15000000, 0, 30197000, NO TRIGGER, 0
+Scheduler advancing time starts, NO REACTOR, -1, -1, 15000000, 0, 30198000, NO TRIGGER, 0
+Schedule called, Helicopter, 0, 0, 20000000, 0, 30200000, Helicopter.fastTimer, 5000000
+Scheduler advancing time ends, NO REACTOR, -1, -1, 20000000, 0, 30200200, NO TRIGGER, 0
+Worker wait ends, NO REACTOR, 0, -1, 20000000, 0, 30200400, NO TRIGGER, 0
+Reaction starts, Helicopter, 0, 1, 20000000, 0, 30200500, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 1, 20000000, 0, 30200700, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 20000000, 0, 30200800, NO TRIGGER, 0
+Scheduler advancing time starts, NO REACTOR, -1, -1, 20000000, 0, 30201100, NO TRIGGER, 0
+Schedule called, Helicopter, 0, 0, 25000000, 0, 30202500, Helicopter.slowTimer, 25000000
+Schedule called, Helicopter, 0, 0, 25000000, 0, 30203100, Helicopter.fastTimer, 5000000
+Scheduler advancing time ends, NO REACTOR, -1, -1, 25000000, 0, 30203400, NO TRIGGER, 0
+Worker wait ends, NO REACTOR, 0, -1, 25000000, 0, 30203500, NO TRIGGER, 0
+Reaction starts, Helicopter, 0, 1, 25000000, 0, 30203700, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 1, 25000000, 0, 30203900, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 25000000, 0, 30204000, NO TRIGGER, 0
+Worker wait ends, NO REACTOR, 0, -1, 25000000, 0, 30204500, NO TRIGGER, 0
+Reaction starts, Helicopter, 0, 2, 25000000, 0, 30204700, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 2, 25000000, 0, 30685200, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 25000000, 0, 30686500, NO TRIGGER, 0
+Scheduler advancing time starts, NO REACTOR, -1, -1, 25000000, 0, 30687000, NO TRIGGER, 0
+Schedule called, Helicopter, 0, 0, 30000000, 0, 30690300, Helicopter.fastTimer, 5000000
+Scheduler advancing time ends, NO REACTOR, -1, -1, 30000000, 0, 30690900, NO TRIGGER, 0
+Worker wait ends, NO REACTOR, 0, -1, 30000000, 0, 30691200, NO TRIGGER, 0
+Reaction starts, Helicopter, 0, 1, 30000000, 0, 30691500, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 1, 30000000, 0, 30691700, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 30000000, 0, 30692000, NO TRIGGER, 0
+Scheduler advancing time starts, NO REACTOR, -1, -1, 30000000, 0, 30692300, NO TRIGGER, 0
+Schedule called, Helicopter, 0, 0, 35000000, 0, 46161000, Helicopter.fastTimer, 5000000
+Scheduler advancing time ends, NO REACTOR, -1, -1, 35000000, 0, 46162600, NO TRIGGER, 0
+Worker wait ends, NO REACTOR, 0, -1, 35000000, 0, 46163600, NO TRIGGER, 0
+Reaction starts, Helicopter, 0, 1, 35000000, 0, 46164500, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 1, 35000000, 0, 46164800, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 35000000, 0, 46165900, NO TRIGGER, 0
+Scheduler advancing time starts, NO REACTOR, -1, -1, 35000000, 0, 46166500, NO TRIGGER, 0
+Schedule called, Helicopter, 0, 0, 40000000, 0, 46204700, Helicopter.fastTimer, 5000000
+Scheduler advancing time ends, NO REACTOR, -1, -1, 40000000, 0, 46204900, NO TRIGGER, 0
+Worker wait ends, NO REACTOR, 0, -1, 40000000, 0, 46205000, NO TRIGGER, 0
+Reaction starts, Helicopter, 0, 1, 40000000, 0, 46205200, NO TRIGGER, -9223372036854775808
+Reaction ends, Helicopter, 0, 1, 40000000, 0, 46205300, NO TRIGGER, -9223372036854775808
+Worker wait starts, NO REACTOR, 0, -1, 40000000, 0, 46205400, NO TRIGGER, 0
+Scheduler advancing time start
